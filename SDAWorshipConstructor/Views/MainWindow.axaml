@@ -1,0 +1,262 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SDAWorshipConstructor.ViewModels"
+		xmlns:models="clr-namespace:SDAWorshipConstructor.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SDAWorshipConstructor.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="SDAWorshipConstructor - Конструктор планов богослужения"
+        Width="1200"
+        Height="768"
+        MinWidth="800"
+        MinHeight="450">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+	<Window.DataTemplates>
+		<DataTemplate DataType="{x:Type models:TitleItem}">
+			<Border Margin="0,0,0,5"
+					CornerRadius="6">
+				<Grid ColumnDefinitions="Auto,*,Auto"
+					  ColumnSpacing="10">
+					
+					<StackPanel Grid.Column="0" Orientation="Vertical" Spacing="4">
+                        <Button Content="▲" Command="{Binding $parent[Window].DataContext.MoveUpCommand}" CommandParameter="{Binding}" FontSize="10" />
+                        <Button Content="▼" Command="{Binding $parent[Window].DataContext.MoveDownCommand}" CommandParameter="{Binding}" FontSize="10" />
+                    </StackPanel>
+				
+				    <TextBox Grid.Column="1"
+						     Text="{Binding Label}"
+							 Background="#FFF"
+					         HorizontalAlignment="Stretch"
+					         VerticalAlignment="Center"/>
+				    <Button Grid.Column="2"
+                            Content="Х"
+                            Command="{Binding $parent[Window].DataContext.DeleteCommand}"
+                            CommandParameter="{Binding}"
+                            VerticalAlignment="Center"
+				            Background="#FF0000"/>
+		        </Grid>
+			</Border>
+		</DataTemplate>
+
+		<DataTemplate DataType="{x:Type models:TextItem}">
+			<Border Margin="0,0,0,5"
+					CornerRadius="6">
+				<Grid ColumnDefinitions="Auto,*,Auto"
+					  ColumnSpacing="10">
+					
+					<StackPanel Grid.Column="0" Orientation="Vertical" Spacing="4">
+                        <Button Content="▲" Command="{Binding $parent[Window].DataContext.MoveUpCommand}" CommandParameter="{Binding}" FontSize="10" />
+                        <Button Content="▼" Command="{Binding $parent[Window].DataContext.MoveDownCommand}" CommandParameter="{Binding}" FontSize="10" />
+                    </StackPanel>
+				
+				    <TextBox Grid.Column="1" Text="{Binding Label}"
+							 Background="#FFF"
+					         HorizontalAlignment="Stretch"
+					         VerticalAlignment="Center"/>
+				    <Button Grid.Column="2"
+                                Content="Х"
+                                Command="{Binding $parent[Window].DataContext.DeleteCommand}"
+                                CommandParameter="{Binding}"
+                                VerticalAlignment="Center"
+				                Background="#FF0000"/>
+		        </Grid>
+			</Border>
+		</DataTemplate>
+
+		<DataTemplate DataType="{x:Type models:HymnItem}">
+	        <Border Margin="0,0,0,5"
+			        CornerRadius="6">
+
+		        <Grid ColumnDefinitions="Auto,50,*,Auto"
+			          ColumnSpacing="10">
+					
+					<StackPanel Grid.Column="0" Orientation="Vertical" Spacing="4">
+                        <Button Content="▲" Command="{Binding $parent[Window].DataContext.MoveUpCommand}" CommandParameter="{Binding}" FontSize="10" />
+                        <Button Content="▼" Command="{Binding $parent[Window].DataContext.MoveDownCommand}" CommandParameter="{Binding}" FontSize="10" />
+                    </StackPanel>
+
+			        <TextBlock Grid.Column="1"
+					         Text="{Binding Label}"
+					         VerticalAlignment="Center"/>
+
+			        <ComboBox Grid.Column="2"
+					          ItemsSource="{Binding AvailableSongs}"
+					          SelectedItem="{Binding SelectedSong}"
+					          HorizontalAlignment="Stretch"
+							  VerticalAlignment="Center" 
+					          Background="#FFF"/>
+				    <Button Grid.Column="3"
+                                Content="Х"
+                                Command="{Binding $parent[Window].DataContext.DeleteCommand}"
+                                CommandParameter="{Binding}"
+                                VerticalAlignment="Center"
+				                Background="#FF0000"/>
+		        </Grid>
+	        </Border>
+        </DataTemplate>
+
+		<DataTemplate DataType="{x:Type models:ResponsibleItem}">
+			<Border Margin="0,0,0,5"
+					CornerRadius="6">
+
+				<Grid ColumnDefinitions="Auto,*,2*,Auto"
+                      ColumnSpacing="10">
+					
+					<StackPanel Grid.Column="0" Orientation="Vertical" Spacing="4">
+                        <Button Content="▲" Command="{Binding $parent[Window].DataContext.MoveUpCommand}" CommandParameter="{Binding}" FontSize="10" />
+                        <Button Content="▼" Command="{Binding $parent[Window].DataContext.MoveDownCommand}" CommandParameter="{Binding}" FontSize="10" />
+                    </StackPanel>
+
+                    <TextBox Grid.Column="1"
+                               Text="{Binding Label}"
+                               VerticalAlignment="Center"/>
+
+                    <TextBox Grid.Column="2"
+                               Text="{Binding Responsible}"
+                               VerticalAlignment="Center"
+					           Background="#FFF"/>
+
+                    <Button Grid.Column="3"
+                            Content="Х"
+                            Command="{Binding $parent[Window].DataContext.DeleteCommand}"
+                            CommandParameter="{Binding}"
+                            VerticalAlignment="Center"
+				            Background="#FF0000"/>
+                </Grid>
+			</Border>
+		</DataTemplate>
+	</Window.DataTemplates>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top"
+                Background="#F3F3F3"
+                BorderBrush="#DDDDDD"
+                BorderThickness="0,0,0,1"
+                Padding="10">
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="10">
+
+                <Menu DockPanel.Dock="Top">
+                    <MenuItem Header="Файл">
+                        <MenuItem Header="Сохранить" Command="{Binding SaveCommand}" />
+                        <MenuItem Header="Загрузить...">
+                            <MenuItem Header="Загрузить из файла" Command="{Binding LoadFromFileCommand}" />
+                            <MenuItem Header="Загрузить из сети" Command="{Binding LoadFromNetworkCommand}" />
+                        </MenuItem>
+					    <MenuItem Header="На печать" Command="{Binding PrintCommand}" />
+                    </MenuItem>
+                    <MenuItem Header="О программе" Command="{Binding OpenAboutCommand}" CommandParameter="{Binding $parent[Window]}">
+                    </MenuItem>
+                </Menu>
+            </StackPanel>
+        </Border>
+
+        <!-- MAIN LAYOUT -->
+
+        <Grid ColumnDefinitions="260,*">
+            <Border Grid.Column="0"
+                    Background="#FAFAFA"
+                    BorderBrush="#DDDDDD"
+                    BorderThickness="0,0,1,0"
+                    Padding="15">
+
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Компоненты"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Margin="0,0,0,10" />
+
+					<ListBox ItemsSource="{Binding Tools}"
+							 SelectedItem="{Binding SelectedTool}">
+
+						<ListBox.ItemTemplate>
+							<DataTemplate>
+								<TextBlock Text="{Binding Label}" />
+							</DataTemplate>
+						</ListBox.ItemTemplate>
+
+					</ListBox>
+
+                    <Button Content="Добавить"
+                            Command="{Binding InsertCommand}" />
+                    <Separator/>
+                    <Button Content="Очистить редактор"
+                            Command="{Binding ResetCommand}" />
+
+                </StackPanel>
+            </Border>
+            <TabControl Grid.Column="1"
+                        Margin="10">
+
+                <TabItem Header="Редактирование">
+                    <ListBox
+                        ItemsSource="{Binding Items}"
+                        SelectedItem="{Binding SelectedItem}"
+                        x:Name="FormItems">
+                    </ListBox>
+                </TabItem>
+                <TabItem Header="Предпросмотр">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top"
+                                Padding="0,0,0,10">
+
+                            <Button Content="На печать"
+                                    HorizontalAlignment="Left"
+                                    Command="{Binding PrintCommand}"/>
+                        </Border>
+                        <ScrollViewer>
+                            <ItemsControl x:Name="PreviewControl"
+								          ItemsSource="{Binding Items}"
+										  Background="White">
+                                <ItemsControl.DataTemplates>
+                                    <DataTemplate DataType="{x:Type models:TitleItem}">
+                                        <TextBlock Text="{Binding Label}"
+                                                   FontSize="16"
+                                                   FontWeight="Bold"
+                                                   Margin="0,0,0,10"/>
+                                    </DataTemplate>
+
+                                    <DataTemplate DataType="{x:Type models:TextItem}">
+                                        <TextBlock Text="{Binding Label}"
+                                                   Margin="0,0,0,10"/>
+                                    </DataTemplate>
+
+                                    <DataTemplate DataType="{x:Type models:HymnItem}">
+                                        <StackPanel Orientation="Horizontal"
+                                                    Spacing="10">
+
+                                            <TextBlock Text="{Binding Label}" Margin="0,0,0,10"/>
+                                            <TextBlock Text="{Binding SelectedSong}"/>
+
+                                        </StackPanel>
+                                    </DataTemplate>
+
+                                    <DataTemplate DataType="{x:Type models:ResponsibleItem}">
+                                        <StackPanel Orientation="Horizontal"
+                                                    Spacing="10">
+
+                                            <TextBlock Text="{Binding Label}" Margin="0,0,0,10" />
+                                            <TextBlock Text="{Binding Responsible}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.DataTemplates>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </TabItem>
+            </TabControl>
+        </Grid>
+		<!-- END MAIN LAYOUT -->
+    </DockPanel>
+
+</Window>
