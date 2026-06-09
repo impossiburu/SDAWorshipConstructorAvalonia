@@ -4,8 +4,9 @@
 
 ![Version](https://img.shields.io/badge/version-1.3.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)
+![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![.NET](https://img.shields.io/badge/.NET-10.0-purple)
-[![Built with Avalonia](https://shields.io)](https://avaloniaui.net)
+![.Built with Avalonia](https://img.shields.io/badge/Built_with-Avalonia-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ## Overview
@@ -65,8 +66,8 @@ After building the project, your output folder should look like this:
 ## Deployment Notes
 
 * Build the project as **Self-Contained**
-* Place `hymns.json` file next to the `.exe`
-* appsettings.json will be created in build folder after building
+* Place `hymns.json` file next to the `.exe` (OS Windows)
+* `appsettings.json` will be created in build folder after building
 * Ensure JSON files are valid
 * The application will fail to load data if configuration is missing or incorrect
 * **For Visual Studio users** - the application will fail to load if project was build as Self-Contained with **Trim unused code** parameter
@@ -88,6 +89,6 @@ Check:
 * `appsettings.json` exists
 * `Url` is a valid absolute URL
 * `hymns.json` is valid JSON
-* **For Visual Studio users** - make sure project was build as Self-Contained without **Trim unused code** parameter (<PublishTrimmed>false</PublishTrimmed>)
+* **For Visual Studio users** - make sure project was build as Self-Contained without **Trim unused code** parameter (`<PublishTrimmed>false</PublishTrimmed>`)
 
 ---
