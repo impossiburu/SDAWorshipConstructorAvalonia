@@ -14,6 +14,8 @@
 This app is one of the modules of the community management system. Free to distribute **(Attribution required)**.
 It is designed to be deployed as a **Self-Contained** build.
 
+There is a .NET Winforms version [here](https://github.com/impossiburu/SDAWorshipConstructor)
+
 ---
 
 ## Project Structure
